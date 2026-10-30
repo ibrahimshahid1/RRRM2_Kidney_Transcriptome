@@ -1,4 +1,4 @@
-# scripts/run_gene_level_DE.R
+# legacy/workflow_a_network_rewiring/scripts/run_gene_level_DE.R
 
 suppressPackageStartupMessages({
     library(DESeq2)

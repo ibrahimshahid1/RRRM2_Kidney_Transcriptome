@@ -205,7 +205,7 @@ def baseline_lock(root: Path):
     write_tmt_qc_summaries(root)
 
     inputs = [
-        Path("docs/v11_execution_research_plan.md"),
+        Path("docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md"),
         MECHANISM_SETS,
         OSD462_PROTEIN_XLSX,
         OSD462_PHOSPHO_XLSX,
@@ -1940,7 +1940,7 @@ def run_mediation(root: Path):
 
 def write_manifest(root: Path):
     input_paths = [
-        Path("docs/v11_execution_research_plan.md"),
+        Path("docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md"),
         DCT_PRIOR_DIR / "gse228367_dct1_vs_dct2_de.tsv",
         root / "baseline" / "rna_recurrence_gene_set_members.tsv",
         OSD462 / "osd462_rna_pathway_effects.tsv",

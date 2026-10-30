@@ -20,12 +20,8 @@ conclusion: >-
 
 spec_config: null
 docs:
-  - docs/v11_execution_research_plan.md
-  - docs/v11_execution_results.md
-  - docs/v11_layer_specificity_execution_summary_2026-06-07.md
-  - docs/v11_gate0_negative_control_search_2026-06-07.md
-  - docs/v11_dct2_score_hardening_2026-07-10.md
-  - docs/MANUSCRIPT_V1_V12_CROSS_VERSION_AUDIT_2026-07-29.md
+  - docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md
+  - docs/01_PROJECT_STATUS_AND_DECISIONS.md
 
 results_root: data/results/v11-core
 reference_run: data/archive/results/run_20260526_v11_dct1_phospho_mediation

@@ -1,7 +1,7 @@
 # Gene Sets and Pathways for Enrichment Analysis
 #
 # Symbols are resolved at runtime against the Ensembl-backed id_map.json
-# (built by src.data.build_id_map via the Ensembl REST API).
+# (built by legacy.workflow_a_network_rewiring.idmap.build_id_map via the Ensembl REST API).
 # You can use either human (UPPERCASE) or mouse (Title) conventions here —
 # the resolver handles both case-insensitively.
 
@@ -160,7 +160,7 @@ fibrosis:
 # Kidney-Specific Cell Type Markers
 # NOTE: Kidney segment marker sets (DCT, PT, CD, glomerulus, etc.) are no
 # longer hardcoded here. They are discovered data-driven by Phase 1.6
-# (src/markers/discover_markers.py) and loaded automatically by
+# (legacy/workflow_a_network_rewiring/markers/discover_markers.py) and loaded automatically by
 # gene_set_loader.load_segment_marker_panels().
 
 # Gene Set Enrichment Databases

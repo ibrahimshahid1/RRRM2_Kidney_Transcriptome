@@ -161,7 +161,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: Podocyte
           lines: "19"

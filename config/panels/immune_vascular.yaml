@@ -120,7 +120,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: immune_markers
           key: null
           lines: "1846-1847"
@@ -149,7 +149,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: immune_markers
           key: null
           lines: "1585"
@@ -174,7 +174,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: Macrophage
           lines: "21"
@@ -303,7 +303,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: Endothelial
           lines: "20"

@@ -23,7 +23,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/analyze_dct_variance.py
+        - file: legacy/scratch/analyze_dct_variance.py
           symbol: MARKERS
           key: Reference
           lines: "20"

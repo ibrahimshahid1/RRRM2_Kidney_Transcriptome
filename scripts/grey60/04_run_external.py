@@ -12,7 +12,7 @@ import pandas as pd
 from scipy import stats
 import yaml
 
-from scripts.osd253_strain_module_projection import (
+from scripts.grey60.osd253_strain_module_projection import (
     load_osd253_metadata,
     select_osd253_scenario,
 )

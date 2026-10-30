@@ -99,7 +99,7 @@ def test_unknown_stage_dependency_is_rejected(tmp_path):
     bad.write_text(yaml.safe_dump({
         "id": "alpha", "status": "complete", "results_root": "data/results/alpha",
         "stages": [{"id": "a", "title": "A", "runner": "python",
-                    "entry": "scripts/audit_fix_status.py", "needs": ["ghost"]}],
+                    "entry": "scripts/clinical_axes/plot_results.py", "needs": ["ghost"]}],
     }))
     with pytest.raises(RegistryError, match="unknown stage"):
         load_revision(bad)
@@ -125,7 +125,7 @@ def test_panel_registry_parses_and_ids_are_unique():
 
 # --- stage-level ``requires`` ----------------------------------------------------
 
-REAL_ENTRY = "scripts/audit_fix_status.py"  # any script that exists in the repo
+REAL_ENTRY = "scripts/clinical_axes/plot_results.py"  # any script that exists in the repo
 PRESENT_PATH = "config/revisions/_schema.yaml"
 ABSENT_PATH = "data/definitely/not/here/input.tsv"
 

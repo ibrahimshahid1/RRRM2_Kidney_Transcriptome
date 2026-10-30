@@ -11,16 +11,14 @@ question: >-
   to carry a publication claim, internally and across external cohorts?
 
 conclusion: >-
-  No-go. Recorded in docs/GREY60_GO_NO_GO_REPORT_2026-07-29.md; a Grey60
-  rescue is explicitly retired in docs/POST_V13_DIRECTION_DECISION_2026-08-11.md
+  No-go. Recorded in docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md (GREY60_GO_NO_GO_REPORT_2026-07-29); a Grey60
+  rescue is explicitly retired in docs/01_PROJECT_STATUS_AND_DECISIONS.md (POST_V13_DIRECTION_DECISION_2026-08-11)
   section 9.
 
 spec_config: config/grey60_adversarial_reanalysis.yaml
 docs:
-  - docs/GREY60_ADVERSARIAL_REANALYSIS_PLAN_2026-07-29.md
-  - docs/GREY60_GO_NO_GO_REPORT_2026-07-29.md
-  - docs/NEXT_PAPER_DIRECTION_AFTER_GREY60_2026-07-29.md
-  - docs/PUBLICATION_STRATEGY_AFTER_GREY60_NOGO_2026-07-29.md
+  - docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md
+  - docs/01_PROJECT_STATUS_AND_DECISIONS.md
 
 results_root: data/results/grey60
 reference_run: data/archive/results/run_20260729_grey60_adversarial

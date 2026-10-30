@@ -179,7 +179,7 @@ def baseline_lock(root: Path):
     out.to_csv(root / "baseline" / "v11_baseline_lock_summary.tsv", sep="\t", index=False)
 
     inputs = [
-        Path("docs/v11_execution_research_plan.md"),
+        Path("docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md"),
         OSD462 / "results_summary.json",
         PHENO / "phenotype_anchor_summary.tsv",
         PHENO / "phenotype_anchor_per_animal.tsv",
@@ -890,7 +890,7 @@ def run_mediation(root: Path):
 
 def write_manifest(root: Path):
     input_paths = [
-        Path("docs/v11_execution_research_plan.md"),
+        Path("docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md"),
         DCT_PRIOR_DIR / "gse228367_dct1_vs_dct2_de.tsv",
         OSD462 / "phospho_all_sites.tsv",
         OSD462 / "protein_effects_gene_anyplex.tsv",

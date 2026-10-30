@@ -20,7 +20,7 @@
 # older release behind the original map did not, so they never matched atlas tier symbols.
 source_map:
   path: data/processed/resources/id_map.tsv
-  builder: scripts/build_id_map.py   # Ensembl REST, release 116, 24,059-gene universe
+  builder: legacy/workflow_a_network_rewiring/scripts/build_id_map.py   # Ensembl REST, release 116, 24,059-gene universe
   sha256: 98e622bcfc6239ef3c5c0587c14155ab25e953962877e56bc403c376da44c125
 output_map:
   path: data/processed/resources/id_map_reconstructed.tsv

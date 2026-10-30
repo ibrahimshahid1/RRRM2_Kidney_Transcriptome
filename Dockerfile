@@ -70,5 +70,5 @@ ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 
 # Default entrypoint
-ENTRYPOINT ["python3", "src/run_all_phases.py"]
+ENTRYPOINT ["python3", "legacy/workflow_a_network_rewiring/run_all_phases.py"]
 CMD ["--help"]

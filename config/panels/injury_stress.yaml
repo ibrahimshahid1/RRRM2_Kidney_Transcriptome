@@ -346,7 +346,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/visualization/publication_figures.py
+        - file: legacy/workflow_a_network_rewiring/visualization/publication_figures.py
           symbol: RETINOL_GENES
           key: null
           lines: "48-51"
@@ -472,7 +472,7 @@ panels:
           symbol: SINGLE_GENE_FEATURES
           key: null
           lines: "80"
-        - file: scripts/plot_lar_reversal_dashboard.py
+        - file: legacy/workflow_a_network_rewiring/scripts/contrast_vectors/plot_lar_reversal_dashboard.py
           symbol: symbol loop
           key: null
           lines: "84"

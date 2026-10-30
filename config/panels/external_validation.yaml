@@ -67,7 +67,7 @@ panels:
     species: human
     provenance:
       extracted_from:
-        - file: scripts/phase7_grounding_fast.py
+        - file: legacy/workflow_a_network_rewiring/scripts/phase7_grounding_fast.py
           symbol: prereg
           key: DCT_NCC_WNK_axis
           lines: "107-110"
@@ -91,7 +91,7 @@ panels:
     species: human
     provenance:
       extracted_from:
-        - file: scripts/phase7_grounding_fast.py
+        - file: legacy/workflow_a_network_rewiring/scripts/phase7_grounding_fast.py
           symbol: prereg
           key: Oxidative_stress
           lines: "111-113"
@@ -114,7 +114,7 @@ panels:
     species: human
     provenance:
       extracted_from:
-        - file: scripts/phase7_grounding_fast.py
+        - file: legacy/workflow_a_network_rewiring/scripts/phase7_grounding_fast.py
           symbol: prereg
           key: ECM_remodeling
           lines: "114-116"
@@ -137,7 +137,7 @@ panels:
     species: human
     provenance:
       extracted_from:
-        - file: scripts/phase7_grounding_fast.py
+        - file: legacy/workflow_a_network_rewiring/scripts/phase7_grounding_fast.py
           symbol: prereg
           key: Lipid_metabolism
           lines: "117-119"
@@ -159,7 +159,7 @@ panels:
     species: human
     provenance:
       extracted_from:
-        - file: scripts/phase7_grounding_fast.py
+        - file: legacy/workflow_a_network_rewiring/scripts/phase7_grounding_fast.py
           symbol: prereg
           key: Calcium_handling
           lines: "120-122"
@@ -182,7 +182,7 @@ panels:
     species: human
     provenance:
       extracted_from:
-        - file: scripts/phase7_grounding_fast.py
+        - file: legacy/workflow_a_network_rewiring/scripts/phase7_grounding_fast.py
           symbol: prereg
           key: Inflammation
           lines: "123-125"
@@ -204,7 +204,7 @@ panels:
     species: human
     provenance:
       extracted_from:
-        - file: scripts/phase7_grounding_fast.py
+        - file: legacy/workflow_a_network_rewiring/scripts/phase7_grounding_fast.py
           symbol: prereg
           key: Apoptosis
           lines: "126-128"

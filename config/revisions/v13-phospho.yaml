@@ -20,10 +20,8 @@ conclusion: >-
 
 spec_config: config/dct_asdn_phospho_reanalysis.yaml
 docs:
-  - docs/DCT_ASDN_PHOSPHO_REANALYSIS_PLAN_2026-07-28.md
-  - docs/v13_continuous_phospho_inference.md
-  - docs/V13_FINAL_REANALYSIS_AND_MANUSCRIPT_DECISION_2026-07-29.md
-  - docs/v13_reporting.md
+  - docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md
+  - docs/01_PROJECT_STATUS_AND_DECISIONS.md
 
 results_root: data/results/v13-phospho
 reference_run: data/archive/results/run_20260729_v13_continuous_phospho_exact_final

@@ -3,7 +3,7 @@
 # Locked May 2026. Sourced from agents_instruction.md (canonical reference) §4.
 # Any change here must be paired with a docs/plan_changelog.md entry.
 #
-# The orchestrator scripts/run_contrast_vector_framework.py reads this file.
+# The orchestrator legacy/workflow_a_network_rewiring/scripts/contrast_vectors/run_contrast_vector_framework.py reads this file.
 # Do NOT hard-code thresholds or bootstrap counts inside Python modules — read
 # them from here.
 

@@ -870,11 +870,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/check_dct_universe.py
+        - file: legacy/scratch/check_dct_universe.py
           symbol: dct
           key: null
           lines: "11-12"
-        - file: scripts/map_top_hits.py
+        - file: legacy/scratch/map_top_hits.py
           symbol: dct_symbols
           key: null
           lines: "66-69"
@@ -903,7 +903,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/map_top_hits.py
+        - file: legacy/scratch/map_top_hits.py
           symbol: extra_dct
           key: null
           lines: "71"
@@ -946,11 +946,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: canon_dct1
           key: null
           lines: "558-559"
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: dct1_markers
           key: null
           lines: "1752-1753"
@@ -979,7 +979,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: dct_markers
           key: null
           lines: "1737-1739"
@@ -1009,11 +1009,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: canon_dct2
           key: null
           lines: "566-567"
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: dct2_markers
           key: null
           lines: "1766-1767"
@@ -1038,11 +1038,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: canon_cnt
           key: null
           lines: "574-575"
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: cnt_markers
           key: null
           lines: "1780-1781"
@@ -1067,7 +1067,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: canon_dct_early
           key: null
           lines: "522"
@@ -1086,7 +1086,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: early_markers
           key: null
           lines: "1546"
@@ -1104,11 +1104,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: canon_dct_late
           key: null
           lines: "528"
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: late_markers
           key: null
           lines: "1557"
@@ -1125,7 +1125,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_pseudobulk_test.R
+        - file: legacy/scratch/run_pseudobulk_test.R
           symbol: mk_dct_final
           key: null
           lines: "326"
@@ -1146,7 +1146,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: DCT
           lines: "17"
@@ -1164,7 +1164,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/sanity_marker_panel.R
+        - file: legacy/scratch/sanity_marker_panel.R
           symbol: panel
           key: DCT1
           lines: "20"
@@ -1181,7 +1181,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/sanity_marker_panel.R
+        - file: legacy/scratch/sanity_marker_panel.R
           symbol: panel
           key: DCT2CNT
           lines: "21"
@@ -1220,7 +1220,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/debug_deconvolution_phase0.py
+        - file: legacy/scratch/debug_deconvolution_phase0.py
           symbol: dct1_syms
           key: null
           lines: "151"
@@ -1239,11 +1239,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/debug_deconvolution_phase0.py
+        - file: legacy/scratch/debug_deconvolution_phase0.py
           symbol: dct2_syms
           key: null
           lines: "152"
-        - file: scripts/analyze_dct_variance.py
+        - file: legacy/scratch/analyze_dct_variance.py
           symbol: MARKERS
           key: DCT2/CNT
           lines: "17"
@@ -1260,7 +1260,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/analyze_dct_variance.py
+        - file: legacy/scratch/analyze_dct_variance.py
           symbol: MARKERS
           key: DCT1 (NCC)
           lines: "16"
@@ -1276,7 +1276,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/analyze_dct_variance.py
+        - file: legacy/scratch/analyze_dct_variance.py
           symbol: MARKERS
           key: Principal (PC)
           lines: "18"
@@ -1292,7 +1292,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/pathway_presence.py
+        - file: legacy/scratch/pathway_presence.py
           symbol: pathway_genes
           key: null
           lines: "8-19"
@@ -1317,15 +1317,15 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/spaceflight_kidney_classifier.py
+        - file: scripts/sf_classifier/spaceflight_kidney_classifier.py
           symbol: TRANSPORT_DOWN
           key: null
           lines: "48-49"
-        - file: scripts/sf_classifier_negctrl_figure.py
+        - file: scripts/sf_classifier/sf_classifier_negctrl_figure.py
           symbol: TRANSPORT
           key: null
           lines: "26"
-        - file: scripts/sf_classifier_component_decomp.py
+        - file: scripts/sf_classifier/sf_classifier_component_decomp.py
           symbol: TRANSPORT
           key: null
           lines: "24"
@@ -1356,15 +1356,15 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/spaceflight_kidney_classifier.py
+        - file: scripts/sf_classifier/spaceflight_kidney_classifier.py
           symbol: DCT2_ALDO_DOWN
           key: null
           lines: "50-51"
-        - file: scripts/sf_classifier_negctrl_figure.py
+        - file: scripts/sf_classifier/sf_classifier_negctrl_figure.py
           symbol: DCT2
           key: null
           lines: "27"
-        - file: scripts/sf_classifier_component_decomp.py
+        - file: scripts/sf_classifier/sf_classifier_component_decomp.py
           symbol: DCT2
           key: null
           lines: "26"

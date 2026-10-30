@@ -46,7 +46,7 @@ def load_id_map(path: Path | None = None) -> dict[str, str]:
 
     if not path.exists():
         print(f"  WARNING: id_map not found at {path}")
-        print("  Run `python -m src.data.build_id_map` first.")
+        print("  Run `python -m legacy.workflow_a_network_rewiring.idmap.build_id_map` first.")
         print("  Symbol resolution will fall back to raw strings.")
         return lookup
 

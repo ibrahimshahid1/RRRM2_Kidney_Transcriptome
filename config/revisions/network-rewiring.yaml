@@ -21,9 +21,7 @@ spec_config: config/hyperparameters.yaml
 docs:
   - METHODOLOGY.md
   - FILE_SUMMARY.md
-  - docs/statistical_assessment_v5.md
-  - docs/annotated_issues_v5.md
-  - docs/provenance_audit_2026-06-06.md
+  - docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md
 
 results_root: data/results/network-rewiring
 reference_run: data/archive/results/run_20260505_remediated_2500g
@@ -39,7 +37,7 @@ stages:
     title: Phases 0,1,2,3,5,6,7 — deconvolution through biological grounding
     needs: []
     runner: python
-    entry: src/run_all_phases.py
+    entry: legacy/workflow_a_network_rewiring/run_all_phases.py
     args: ["--run-id", "{run_id}", "--execute"]
     optional: false
     outputs: []
@@ -48,7 +46,7 @@ stages:
     title: Protocol-gated external OSD validation and context mapping
     needs: [all-phases]
     runner: python
-    entry: src/run_all_phases.py
+    entry: legacy/workflow_a_network_rewiring/run_all_phases.py
     args: ["--run-id", "{run_id}", "--external-validation-only", "--execute"]
     optional: true
     outputs: []

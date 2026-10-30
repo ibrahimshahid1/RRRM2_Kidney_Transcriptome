@@ -319,7 +319,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: Fibroblast
           lines: "22"
@@ -358,7 +358,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/extract_ecm_edges.py
+        - file: legacy/scratch/extract_ecm_edges.py
           symbol: ecm_genes
           key: null
           lines: "14"
@@ -378,15 +378,15 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/spaceflight_kidney_classifier.py
+        - file: scripts/sf_classifier/spaceflight_kidney_classifier.py
           symbol: REMODEL_UP
           key: null
           lines: "52-53"
-        - file: scripts/sf_classifier_negctrl_figure.py
+        - file: scripts/sf_classifier/sf_classifier_negctrl_figure.py
           symbol: REMODEL
           key: null
           lines: "28"
-        - file: scripts/sf_classifier_component_decomp.py
+        - file: scripts/sf_classifier/sf_classifier_component_decomp.py
           symbol: REMODEL
           key: null
           lines: "26"

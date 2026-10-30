@@ -97,8 +97,6 @@ COMMENT_ARCHIVE.md
 
 # Generated plots and local reference extracts
 /plots/
-/src/plots/
-/src/data/results/
 /deconv_music_out/
 /tms_kidney_female_counts/
 /tms_kidney_ytrfemale_counts/
@@ -120,16 +118,8 @@ COMMENT_ARCHIVE.md
 /node2vec_asgsr_osd771_kidney_transcriptomics.pdf
 /permutedStats-actualModules.RData
 
-# Manuscript revision scratchpads superseded by v11 and the main README
-/docs/biology_first_framing.md
-/docs/final_version_plan.md
-/docs/manuscript_v11_critique_revision_plan.md
-/docs/project_closeout_packet.md
-/docs/v10_route_assessment_and_plan.md
-/docs/v11_layer_specificity_analysis_log_2026-06-07.md
-/docs/v11_prose_critique_*.md
-/docs/v11_reaudit_*.md
-/docs/v11_revision_round*.md
+# Private working notes (consolidated from the previously ignored scratchpads)
+/docs/05_PRIVATE_WORKING_NOTES.md
 
 # LaTeX history; v11 is the maintained manuscript.
 latex_paper/*

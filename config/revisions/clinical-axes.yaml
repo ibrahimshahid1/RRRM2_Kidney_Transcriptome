@@ -40,14 +40,7 @@ conclusion: >-
 
 spec_config: config/clinical_renal_axes_cross_mission.yaml
 docs:
-  - docs/CLINICAL_RENAL_AXES_CROSS_MISSION_PLAN_2026-08-11.md
-  - docs/CLINICAL_RENAL_AXES_DECISION_REPORT_2026-08-11.md
-  - docs/PODOCYTE_K1_K4_ADVERSARIAL_AUDIT_2026-08-11.md
-  - docs/PODOCYTE_STRICT_MATCHING_AUDIT_2026-08-11.md
-  - docs/PODOCYTE_CROSS_MISSION_PAPER_BLUEPRINT_2026-08-11.md
-  - docs/CLINICAL_AXES_G1_G2_PREREGISTRATION_2026-10-06.md
-  - docs/CLINICAL_AXES_PODOCYTE_SENSITIVITIES_AND_RECOVERY_PERSISTENCE_2026-10-06.md
-  - docs/DEFERRED_SECOND_ATLAS_VALIDATION_2026-10-06.md
+  - docs/02_CLINICAL_AXES_PODOCYTE.md
 
 results_root: data/results/clinical-axes
 reference_run: data/archive/results/run_20260811_clinical_renal_axes_cross_mission

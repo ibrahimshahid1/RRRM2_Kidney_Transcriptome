@@ -236,7 +236,7 @@ def main():
                "This almost certainly means an ID type mismatch.\n")
         if is_ensembl and not sym_to_ens:
             msg += ("Universe uses Ensembl IDs but no --map file was loaded. "
-                    "Run: python scripts/build_id_map.py --genes <gene_list> "
+                    "Run: python legacy/workflow_a_network_rewiring/scripts/build_id_map.py --genes <gene_list> "
                     "--outdir data/processed/resources")
         print(msg)
         raise RuntimeError(msg)

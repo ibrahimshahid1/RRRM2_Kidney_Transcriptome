@@ -137,7 +137,7 @@ PRESENT = "config/revisions/_schema.yaml"
 def temp_registry(tmp_path, monkeypatch):
     """Point the CLI at one temporary revision with a blocked and an optional stage."""
     path = tmp_path / "alpha.yaml"
-    stage = {"runner": "python", "entry": "scripts/audit_fix_status.py"}
+    stage = {"runner": "python", "entry": "scripts/clinical_axes/plot_results.py"}
     path.write_text(yaml.safe_dump({
         "id": "alpha", "title": "Alpha", "status": "complete",
         "results_root": "data/results/alpha", "question": "q?",

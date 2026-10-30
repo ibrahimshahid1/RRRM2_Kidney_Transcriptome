@@ -153,9 +153,9 @@ in the source workbook, so their agreement is not independent validation.
 
 - [`config/dct_asdn_phospho_reanalysis.yaml`](config/dct_asdn_phospho_reanalysis.yaml)
 - [`config/dct_subtype_reference_freeze_v1.yaml`](config/dct_subtype_reference_freeze_v1.yaml)
-- [`docs/DCT_ASDN_PHOSPHO_REANALYSIS_PLAN_2026-07-28.md`](docs/DCT_ASDN_PHOSPHO_REANALYSIS_PLAN_2026-07-28.md)
-- [`docs/V13_FINAL_REANALYSIS_AND_MANUSCRIPT_DECISION_2026-07-29.md`](docs/V13_FINAL_REANALYSIS_AND_MANUSCRIPT_DECISION_2026-07-29.md)
-- [`docs/MANUSCRIPT_V1_V12_CROSS_VERSION_AUDIT_2026-07-29.md`](docs/MANUSCRIPT_V1_V12_CROSS_VERSION_AUDIT_2026-07-29.md)
+- [`docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md` › DCT_ASDN_PHOSPHO_REANALYSIS_PLAN_2026-07-28](docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md#dct-asdn-phospho-reanalysis-plan-2026-07-28)
+- [`docs/01_PROJECT_STATUS_AND_DECISIONS.md` › V13_FINAL_REANALYSIS_AND_MANUSCRIPT_DECISION_2026-07-29](docs/01_PROJECT_STATUS_AND_DECISIONS.md#v13-final-reanalysis-and-manuscript-decision-2026-07-29)
+- [`docs/01_PROJECT_STATUS_AND_DECISIONS.md` › MANUSCRIPT_V1_V12_CROSS_VERSION_AUDIT_2026-07-29](docs/01_PROJECT_STATUS_AND_DECISIONS.md#manuscript-v1-v12-cross-version-audit-2026-07-29)
 
 ### Implementation
 
@@ -204,7 +204,7 @@ venv/bin/python scripts/osd462/09_stage0_manuscript_reporting.py
 ### Flight-blind reference build
 
 See
-[`docs/DCT_SUBTYPE_REFERENCE_REBUILD_2026-07-28.md`](docs/DCT_SUBTYPE_REFERENCE_REBUILD_2026-07-28.md)
+[`docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md` › DCT_SUBTYPE_REFERENCE_REBUILD_2026-07-28](docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md#dct-subtype-reference-rebuild-2026-07-28)
 for the complete Python and R command sequence.
 
 ### Exact continuous inference

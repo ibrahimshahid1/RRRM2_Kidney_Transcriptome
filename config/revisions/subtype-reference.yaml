@@ -22,7 +22,7 @@ conclusion: >-
 
 spec_config: config/dct_subtype_reference_freeze_v1.yaml
 docs:
-  - docs/DCT_SUBTYPE_REFERENCE_REBUILD_2026-07-28.md
+  - docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md
 
 results_root: data/results/subtype-reference
 reference_run: null

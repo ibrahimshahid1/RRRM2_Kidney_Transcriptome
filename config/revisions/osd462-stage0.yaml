@@ -23,10 +23,7 @@ conclusion: >-
 
 spec_config: null
 docs:
-  - docs/OSD462_STAGE0_PROVENANCE_AUDIT_2026-07-28.md
-  - docs/OSD462_STAGE0_MANUSCRIPT_REPORTING_2026-07-29.md
-  - docs/STAGE0_GO_NO_GO_2026-07-29.md
-  - docs/osd462_data_manifest.md
+  - docs/03_ANALYSIS_ARCHIVE_V5_TO_V13.md
 
 results_root: data/results/osd462-stage0
 reference_run: data/archive/results/run_20260728_osd462_stage0

@@ -13,7 +13,7 @@ import pandas as pd
 
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_RESULTS = REPO / "data/results/run_20260811_clinical_renal_axes_cross_mission"
+DEFAULT_RESULTS = REPO / "data/archive/results/run_20260811_clinical_renal_axes_cross_mission"
 DEFAULT_FIGURES = REPO / "figures/clinical_renal_axes_cross_mission"
 
 AXIS_LABELS = {

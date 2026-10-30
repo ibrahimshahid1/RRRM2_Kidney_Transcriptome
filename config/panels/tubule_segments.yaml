@@ -44,7 +44,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: PT
           lines: "15"
@@ -63,15 +63,15 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: canonical_proximal
           key: null
           lines: "607"
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: canonical_proximal
           key: null
           lines: "559"
-        - file: scripts/run_pseudobulk_test.R
+        - file: legacy/scratch/run_pseudobulk_test.R
           symbol: group.markers$Proximal
           key: null
           lines: "331"
@@ -91,7 +91,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/sanity_marker_panel.R
+        - file: legacy/scratch/sanity_marker_panel.R
           symbol: panel
           key: PT
           lines: "18"
@@ -175,15 +175,15 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: canon_tal
           key: null
           lines: "551"
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: canon_tal
           key: null
           lines: "516"
-        - file: scripts/run_pseudobulk_test.R
+        - file: legacy/scratch/run_pseudobulk_test.R
           symbol: mk_tal_final
           key: null
           lines: "325"
@@ -204,7 +204,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/sanity_marker_panel.R
+        - file: legacy/scratch/sanity_marker_panel.R
           symbol: panel
           key: TAL
           lines: "19"
@@ -223,7 +223,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: TAL_LOH
           lines: "16"
@@ -284,11 +284,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: canon_cd
           key: null
           lines: "582-583"
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: cd_markers
           key: null
           lines: "1794-1795"
@@ -317,11 +317,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: canon_cd
           key: null
           lines: "535"
-        - file: scripts/run_pseudobulk_test.R
+        - file: legacy/scratch/run_pseudobulk_test.R
           symbol: mk_cd_final
           key: null
           lines: "327"
@@ -343,7 +343,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution_sanity.py
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution_sanity.py
           symbol: MARKERS
           key: CD
           lines: "18"
@@ -361,11 +361,11 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/sanity_marker_panel.R
+        - file: legacy/scratch/sanity_marker_panel.R
           symbol: panel
           key: CD_PC
           lines: "22"
-        - file: scripts/sanity_marker_panel.R
+        - file: legacy/scratch/sanity_marker_panel.R
           symbol: cdpc_rows
           key: null
           lines: "128"
@@ -383,7 +383,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/sanity_marker_panel.R
+        - file: legacy/scratch/sanity_marker_panel.R
           symbol: panel
           key: CD_IC
           lines: "23"
@@ -444,7 +444,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/analyze_dct_variance.py
+        - file: legacy/scratch/analyze_dct_variance.py
           symbol: MARKERS
           key: Intercalated (IC)
           lines: "19"
@@ -462,7 +462,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/explore_chen_atlas.R
+        - file: legacy/scratch/explore_chen_atlas.R
           symbol: markers
           key: null
           lines: "13-17"
@@ -491,7 +491,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: src/preprocessing/deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/preprocessing/deconvolution.R
           symbol: canonical_distal
           key: null
           lines: "616-627"
@@ -518,7 +518,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_deconvolution.R
+        - file: legacy/workflow_a_network_rewiring/scripts/run_deconvolution.R
           symbol: canonical_distal
           key: null
           lines: "567-572"
@@ -543,7 +543,7 @@ panels:
     species: mouse
     provenance:
       extracted_from:
-        - file: scripts/run_pseudobulk_test.R
+        - file: legacy/scratch/run_pseudobulk_test.R
           symbol: group.markers$Distal
           key: null
           lines: "332"
