@@ -1,0 +1,405 @@
+# Preregistration: comparator robustness of the cross-mission kidney shift (R1).
+# Written and committed BEFORE any vivarium (VIV) or basal (BSL) score, gene-level contrast or DE result
+# was computed for any R1 program in OSD-253 or OSD-771. The driver refuses to run on real data unless
+# this file is tracked, clean and byte-identical to the commit that first added it. Everything known
+# before the lock is in provenance_disclosure. If this file and any prose disagree, this file governs.
+analysis_id: clinical_axes_habitat_decomposition_v1
+parent_config: config/clinical_renal_axes_cross_mission.yaml
+parent_config_sha256: adf13e06d27762bafc1f09e6648f69733de3eecdb7965b2c97c20fc7dabbdd9f  # = 2026-08-11 lock 536ed138 except gene_mapping.path (383da75)
+status: post_hoc_secondary_analysis_preregistered_before_computation
+lock_date: "2026-10-30"        # lock_commit = the commit that first adds this file
+seed_base_from_parent: true    # 20260811
+seed_offsets: {power_simulation: 303, monte_carlo_fallback: 300}   # fallback never triggers (allocation_counts)
+
+question: >-
+  v15 compares spaceflight (FLT) only with the flight-hardware ground control (GC). In the missions whose
+  vivarium arm is usable, does FLT also differ from standard vivarium housing (VIV) in the v15 direction
+  (comparator robustness), or does FLT sit near VIV with GC differing from both (dependence on the GC arm)?
+  FLT and GC share flight hardware; under an additive model FLT-GC estimates the flight effect whatever
+  GC-VIV is. A GC-deviates pattern therefore shows either a condition specific to the ground-control arm
+  (ISS Environment Simulator chamber, GC lighting, GC-only handling or processing) or a flight effect
+  offsetting a hardware effect shared by FLT and GC. R1 cannot distinguish these and never names a cause.
+
+gene_map:
+  primary: data/processed/resources/id_map.tsv
+  primary_sha256: a81b0393d85198b52faef91cfa7450fc07c58fd59052868660da5f8bc601ea54
+  applied_by: >-
+    config = deepcopy(parent); run_compartment_context.apply_gene_map_override(config, REPO/primary). The parent
+    file is never edited. The driver refuses if any sha256 below differs.
+  annotation_fallback: data/external/osdr/OSD-462/GLDS-462_rna_seq_differential_expression_totRNA_GLbulkRNAseq.csv
+  annotation_fallback_sha256: 92b84997283109d648dccddfc9ce195d39fdb5548878209b92b9f5210da33e9f
+  annotation_fallback_columns_read: [ENSEMBL, SYMBOL]
+  gene_sets: data/processed/v13_compartment_audit/frozen_compartment_tiers.tsv
+  gene_sets_sha256: 67c6050b5b9f633ae317121810a65b48f2df751040ede16e9937ec9cfcd938dd
+  note: >-
+    id_map.tsv is the original 2026-08-11 map (its hash equals RUN/manifest.json input_sha256; it reproduces
+    every archived FLT-GC mission effect to <= 4.4e-16). The G1/G2 dual-map rule cannot be applied here:
+    neither id_map_reconstructed.tsv (d36462df...) nor the Ensembl-116 runner-up (98e622bc...) exists on this
+    machine. Declared deviation; no second-map sensitivity.
+
+missions:
+  inclusion_rule: >-
+    Fixed from ISA metadata and the v15 technical-QC rule only. A mission arm enters the decision set iff
+    (i) VIV and GC share euthanasia agent, (ii) VIV and GC share carcass/tissue preservation route,
+    (iii) VIV and GC euthanasia dates coincide or overlap, and (iv) ratio_genebody_cov_3_to_5 is not flagged
+    (v15 rule) on FLT-GC, FLT-VIV or GC-VIV.
+  applied:
+    OSD-253 C57BL/6J: pass
+    OSD-771 ISS-T: pass
+    OSD-462: "fail (i) CO2 vs ketamine/xylazine; (ii) LN2 vs CryoChiller (10 of 11 totRNA VIV); (iii) VIV dissected on its own day; (iv) FLT-VIV coverage flag in all three preps"
+    OSD-771 LAR: "fail (iii) GC 18, FLT 19, VIV 20 Sep 2019"
+    OSD-253 C3H/HeJ: "pass, but not the v15 strain; sensitivity S5"
+    OSD-102: "no VIV"
+    OSD-163: "no VIV"
+  decision_set:
+    OSD-253: {strain: C57BL/6J, gc: original_blue_light, blocks: [day25, day75], n: {FLT: [5, 5], GC: [5, 4], VIV: [5, 5]}}
+    OSD-771: {mission_arm: ISS-T, blocks: [YNG, OLD], n: {FLT: [5, 5], GC: [5, 5], VIV: [5, 5]}}
+  design_history: >-
+    The impact-review R1 proposal (2026-10-30, before this file) had OSD-462 totRNA in the decision set with a
+    2-of-3-missions rule. After the OSD-462 gene-level look (provenance_disclosure), which leaned toward a
+    GC-dependent reading there, metadata review found the aliasing in inclusion_rule and OSD-462 was demoted.
+    Because the excluded mission is the one whose seen data leaned GC-dependent, this exclusion favours a
+    comparator-robust outcome. It rests only on inclusion_rule. S1 is therefore printed in the same table row
+    and in the same sentence as every primary program label.
+
+targets:
+  primary: [glomerular_barrier_identity_loss, podocyte__high_specificity]
+  key_secondary: [structural_disjoint_481]
+  descriptive: [tubular_epithelial_injury_induction, fibrosis_maladaptive_remodeling,
+                distal_transport_identity_loss, broad_structural_scaffold_control__all]
+  headline_family: [glomerular_barrier_identity_loss, podocyte__high_specificity, structural_disjoint_481]
+  descriptive_rule: "Descriptive programs get estimates, HC3 CIs and exact unadjusted p only; no label and no comparator statement."
+  primary_dependence: >-
+    All 6 barrier-core genes are members of podocyte__high_specificity (opposite orientation). The two primary
+    labels are not independent; their agreement is never called replication. S8 removes the overlap.
+orientation:   # s = sign of the v15 pooled FLT-GC estimate; the driver asserts each against orientation_sources
+  glomerular_barrier_identity_loss: -1
+  podocyte__high_specificity: 1
+  structural_disjoint_481: 1
+  tubular_epithelial_injury_induction: 1
+  fibrosis_maladaptive_remodeling: 1
+  distal_transport_identity_loss: -1
+  broad_structural_scaffold_control__all: 1
+
+gene_lists: >-
+  Frozen per mission at the v15 FLT/GC-eligible genes. Axes: analysis.eligible_axis_spec on
+  data.load_primary_missions(config) (FLT/GC MissionData; cpm threshold 0.1). Sets: run_compartment_context
+  .prepare_family on all five primary missions, then eligible_axis_spec. structural_disjoint_481 =
+  broad_structural_scaffold_control__all minus its 7 podocyte-HS genes (as K0). Asserted equal to
+  reproduction_gate.gene_lists. VIV/BSL never enter eligibility. Sensitivity cohorts: frozen family membership
+  intersected with that cohort's own FLT/GC CPM-eligible genes (>= 8 for sets, subdomain minimums for axes),
+  asserted against RUN/disjoint_podocyte_family_c3h (S5 sets) and RUN/recovery_gene_coverage.tsv (S7 axes)
+  where those exist, otherwise frozen and written out before any VIV column is read.
+arm_loading:
+  rule: >-
+    FLT/GC frames come unchanged from the frozen loaders. VIV/BSL columns are read from the same VST and count
+    files with data.load_matrix and the same id_to_symbol, reindexed to the frozen expression index, collapsed
+    with data._collapse_columns (VST mean, counts sum); QC via data._collapse_qc. _finalize/validate are not
+    used for the 3-arm frame. Guard: the FLT/GC block of every 3-arm frame equals the frozen MissionData
+    expression, counts and qc bitwise.
+  OSD-253: "v2 runsheet; Factor Value[Strain] == C57BL/6J (S5: C3H/HeJ); 'Vivarium Control' -> VIV, block from Duration (25|75); 'Basal Control' -> BSL, block 'day0' (descriptive only). animal = _biological_id. Expect C57 VIV 5/5, BSL 9."
+  OSD-771: "s_OSD-771.txt; 'Vivarium Control' -> VIV, 'Basal Control' -> BSL; Sample Name contains '_ISS-T_' (S7: '_LAR_'); block from the _(YNG|OLD)_ name token, never Factor Value[Age]; key = full Sample Name. Expect 5 per arm x block."
+  OSD-462: "VST regex _WT_(VIV|BSL)_ on the VST (techrep1) columns; counts over the same columns; QC averaged over all techrep rows (v15 convention). totRNA VIV 11 (V4 absent, V1 = techrep1); mRNA/UPX 12. S1 and descriptive only."
+  OSD-163: "'Basal Control' -> BSL, block 'all'. Descriptive only."
+
+scoring: >-
+  Mean signed gene z, as v15. The z reference (per-gene mean and SD, ddof=1; SD <= statistics.EPS, i.e.
+  100 x machine epsilon as in v15's genewise_z_scores, gives weight 0; the minimum FLT/GC reference SD over
+  every cohort's program genes is 0.0376, so no gene is affected) is
+  computed on the mission's FLT+GC animals with strata pooled, exactly as v15; VIV and BSL animals are
+  projected onto it. FLT and GC per-animal scores therefore equal v15's exactly.
+model: >-
+  Per decision mission: saturated cell-means model score ~ 0 + block:arm on FLT+GC+VIV animals.
+  theta_XY = sum_b w_b (mean_X,b - mean_Y,b) with fixed equal block weights w_b = 1/2.
+  theta_FV = theta_FG + theta_GV exactly, and theta_FG depends only on FLT and GC animals.
+  Variance: HC3, i.e. s2_cell / (n_cell - 1) per cell mean, combined with w_b^2; cells are independent.
+  t intervals on residual df = n - 6 (OSD-253 23, OSD-771 24); for the FLT/GC-only gate, df = n_FLT + n_GC - 4.
+contrasts:   # all multiplied by the program's orientation s
+  a: "s * theta_FG (FLT - GC)"
+  b: "s * theta_FV (FLT - VIV)"
+  c: "s * theta_GV (GC - VIV)"
+  m: "b - a/2 = s * (0.5*(FLT + GC) - VIV); m > 0 iff VIV lies nearer GC than FLT (rho > 0.5 when a > 0)"
+  rho: "b / a, descriptive only"
+inference:
+  permutation: >-
+    Exact within-block relabeling of the two arms of a pairwise contrast, third arm fixed; the z reference is
+    recomputed on every relabeling from the animals then labeled FLT or GC; the CPM gene list stays frozen at
+    the v15 FLT/GC eligibility, so the test is exact conditional on that list. H0 is within-block
+    exchangeability of the two arms' animals. Statistic: HC3 t of the contrast in the 3-arm cell-means model.
+    Same relabeling for every headline_family program, giving max-|T| family-wise p per mission and contrast.
+    m is not a relabeling null and has no permutation leg.
+  allocation_counts:
+    OSD-771: {FLT_VIV: 63504, GC_VIV: 63504, FLT_GC: 63504}
+    OSD-253: {FLT_VIV: 63504, GC_VIV: 31752, FLT_GC: 31752}
+    S2_drop_osd253_v3: {FLT_VIV: 31752, GC_VIV: 17640}
+    S1_osd462: {totRNA: 352716, mRNA: 646646, UPX: 646646}
+    S5_osd253_c3h: {FLT_VIV: 63504, GC_VIV: 63504}
+    S7_osd771_lar: {FLT_VIV: 63504, GC_VIV: 63504}
+  p_value: >-
+    p = #{allocations: |T*| >= |T_obs| - 1e-10*max(1,|T_obs|)} / N, observed allocation included; family p
+    uses max_j |T*_j| against each |T_obs,j|. The driver asserts N equals allocation_counts and refuses otherwise.
+  implementation_contract: >-
+    A vectorized path may be used (reference sums updated per allocation; fixed cell slots). The identity
+    allocation must reproduce the observed HC3 t within 1e-10, and a brute-force recomputation on >= 50 random
+    allocations per contrast must agree within 1e-10; both are asserted at run time. S6 (median) uses brute force.
+  ratio: >-
+    persistence.fieller_ratio(tT=a, vT=var(a), tL=b, vL=var(b), df, level 0.90 and 0.95, cov=cov(a,b)) from the
+    HC3 cell covariance. Unbounded intervals are reported as unbounded. Descriptive only.
+  hedges_g: >-
+    statistics.hedges_g(arm X, arm Y) per block on projected scores, combined with combine_fixed_effects;
+    X-Y in {FLT-GC, FLT-VIV, GC-VIV}, multiplied by s. Descriptive; never added across contrasts.
+  pooled: "k = 2: inverse-variance fixed-effect pooled a, b, c, m reported descriptively; no REML/mHK (G2 precedent)."
+
+technical_qc:
+  rule: >-
+    v15 rule: two-sided Welch p < 0.05 and |Hedges g| >= 0.50 on the analysis animals, techreps averaged, strata
+    pooled. A ratio_genebody_cov_3_to_5 flag on FLT-GC, FLT-VIV or GC-VIV makes the (mission, program) cell
+    NOT_EVALUABLE_TECHNICAL for every label. A flag on any secondary metric adds that metric to S3.
+  known_before_lock: >-
+    Decision set: no ratio_genebody_cov_3_to_5 flag on any pair; secondary flag OSD-253 C57 GC-VIV
+    uniquely_mapped_percent (g -1.22, p 0.012). Sensitivity cohorts: C3H GC-VIV uniquely_mapped_percent
+    (g -1.25, p 0.010), C3H FLT-GC rin (g -0.95, p 0.047); LAR FLT-GC rin (g +0.93, p 0.045), LAR FLT-VIV rin
+    (g +1.11, p 0.025); OSD-462 FLT-VIV coverage flagged in totRNA, mRNA and UPX, GC-VIV coverage flagged in
+    mRNA and UPX, so S1 labels are NOT_EVALUABLE_TECHNICAL and S1 is reported as estimates only.
+
+classification:
+  alpha: 0.05
+  ci_level: 0.95
+  informative_missions:
+    rule: >-
+      HC3 95% CI of a (FLT and GC animals only; equal block weights; df n_FLT + n_GC - 4) excludes 0 in the v15
+      direction. Computed with the production code before the lock and fixed here. A mission that is not
+      informative for a program still gets estimates and a descriptive label, but does not vote. Single-block
+      cohorts (OSD-462, descriptive only) use df n - 2. The full run recomputes the gate from FLT/GC and
+      refuses to read VIV/BSL if it differs from these values.
+    values:   # production code at commit 69dde91, --reproduction-only, FLT/GC animals only
+      glomerular_barrier_identity_loss: {OSD-253: informative, OSD-771: not_informative}
+      podocyte__high_specificity: {OSD-253: not_informative, OSD-771: informative}
+      structural_disjoint_481: {OSD-253: not_informative, OSD-771: informative}
+    estimates_at_lock: >-
+      Oriented a (HC3 95% CI; df). barrier: OSD-253 0.645 (0.215 to 1.075; 15), OSD-771 0.261 (-0.526 to 1.048;
+      16). podocyte HS: OSD-253 0.226 (-0.037 to 0.489; 15), OSD-771 0.317 (0.021 to 0.612; 16).
+      structural_disjoint_481: OSD-253 0.099 (-0.114 to 0.312; 15), OSD-771 0.279 (0.085 to 0.473; 16). Each
+      program therefore has exactly one voting mission, so COMPARATOR_ROBUST and GC_DEPENDENT (>= 2 votes) and the
+      COMPARATOR_ROBUST paper verdict are unreachable; the strongest reachable labels are *_ONE_MISSION.
+  mission_labels:   # evaluated on informative, technically evaluable cells
+    FLT_RETAINS_VS_VIV: "m CI lower > 0 AND b CI lower > 0 AND exact p(FLT-VIV) < alpha"
+    GC_DEVIATES_FROM_VIV: "m CI upper < 0 AND c CI upper < 0 AND exact p(GC-VIV) < alpha"
+    BOTH_DIFFER: "b CI lower > 0 AND p(FLT-VIV) < alpha AND c CI upper < 0 AND p(GC-VIV) < alpha AND m CI includes 0"
+    FLT_VIV_PRESENT: "b CI lower > 0 AND p(FLT-VIV) < alpha; m CI includes 0 (split not resolved)"
+    GC_VIV_PRESENT: "c CI upper < 0 AND p(GC-VIV) < alpha; m CI includes 0 (split not resolved)"
+    UNRESOLVED: "otherwise"
+  mission_precedence: [NOT_EVALUABLE_TECHNICAL, NOT_INFORMATIVE, FLT_RETAINS_VS_VIV, GC_DEVIATES_FROM_VIV,
+                       BOTH_DIFFER, FLT_VIV_PRESENT, GC_VIV_PRESENT, UNRESOLVED]
+  mission_sublabels:
+    WITH_GC_DEVIATION: "on FLT_RETAINS_VS_VIV when c CI upper < 0"
+    WITH_FLT_VIV_DIFFERENCE: "on GC_DEVIATES_FROM_VIV when b CI lower > 0"
+    GC_BEYOND_VIV_IN_FLIGHT_DIRECTION: "any label when c CI lower > 0 (the GC arm masks rather than creates the shift)"
+  program_labels:   # over informative, technically evaluable decision missions ("votes")
+    NOT_EVALUABLE: "no vote"
+    CONFLICTING: "at least one FLT_RETAINS_VS_VIV and at least one GC_DEVIATES_FROM_VIV"
+    COMPARATOR_ROBUST: "every vote FLT_RETAINS_VS_VIV, with at least 2 votes"
+    GC_DEPENDENT: "every vote GC_DEVIATES_FROM_VIV, with at least 2 votes"
+    COMPARATOR_ROBUST_ONE_MISSION: "at least one FLT_RETAINS_VS_VIV and no GC_DEVIATES_FROM_VIV (and not COMPARATOR_ROBUST)"
+    GC_DEPENDENT_ONE_MISSION: "at least one GC_DEVIATES_FROM_VIV and no FLT_RETAINS_VS_VIV (and not GC_DEPENDENT)"
+    UNRESOLVED: "otherwise; carries the vote labels (e.g. FLT_VIV_PRESENT) as sublabels"
+  program_precedence: [NOT_EVALUABLE, CONFLICTING, COMPARATOR_ROBUST, GC_DEPENDENT,
+                       COMPARATOR_ROBUST_ONE_MISSION, GC_DEPENDENT_ONE_MISSION, UNRESOLVED]
+  paper_verdict:
+    rule: >-
+      COMPARATOR_ROBUST only if both primary programs are COMPARATOR_ROBUST. COMPARATOR_ROBUST_ONE_MISSION if
+      both primaries are COMPARATOR_ROBUST or COMPARATOR_ROBUST_ONE_MISSION and at least one is ONE_MISSION.
+      GC_DEPENDENT_CAVEAT if either primary is GC_DEPENDENT or GC_DEPENDENT_ONE_MISSION. Otherwise UNRESOLVED.
+      Deliberately asymmetric toward caution: robustness needs both primaries, a caveat needs one.
+    precedence: [GC_DEPENDENT_CAVEAT, COMPARATOR_ROBUST, COMPARATOR_ROBUST_ONE_MISSION, UNRESOLVED]
+    manuscript_consequence:
+      COMPARATOR_ROBUST: "One sentence in Abstract and Results; removes one alternative explanation in OSD-253 C57 and OSD-771 ISS-T only."
+      COMPARATOR_ROBUST_ONE_MISSION: "One Results sentence naming the mission; Limitations states the other mission did not inform."
+      GC_DEPENDENT_CAVEAT: "Abstract, Results and Limitations state it for the named program; 'flight-associated' for that program becomes 'associated with flight relative to the hardware ground control'; the title may not imply a spaceflight effect for that program."
+      UNRESOLVED: "One Results sentence with the simulated decisive-label probability; Limitations lists control choice as untested at this power; never cited as support for v15."
+    never_upgrades: "No R1 outcome upgrades K0, G1 or any v15 claim."
+
+multiplicity: >-
+  For each program, the HC3 interval conditions and the exact-permutation conditions must all hold. The
+  paper_verdict uses an intersection rule for robustness and a union rule for the caveat (conservative toward
+  caution). Per-mission labels use unadjusted tests; the max-|T| family-wise p over headline_family is reported
+  beside each and is the only p called family-wise.
+
+sensitivities:
+  robustness_rule: >-
+    S1-S4, S6 and S8 are robustness sensitivities: if a primary or key-secondary program label differs, the
+    report says "label not robust to <id>". A sensitivity never changes the primary label. When a sensitivity's
+    program label is NOT_EVALUABLE only because no cell votes (its FLT-GC gate or a technical flag), the report
+    says "not evaluable under <id> (<reason>)", not "not robust" or "differs"; a changed voting set is stated
+    beside the label.
+  gate_rule: >-
+    S2, S3, S4 and S6 keep the primary gate (classification.informative_missions.values): they change animals,
+    covariates, reference or scoring, not the (program, mission) cell, and recomputing the gate under S4 would use
+    VIV. S5 (C3H), S7 (LAR) and S8 (HS minus barrier core) use their own FLT/GC gate, computed with the production
+    gate before any VIV column is read. S1 (OSD-462) gates are descriptive only (technically not evaluable).
+  gates_at_lock: >-
+    Production code at commit 69dde91, FLT/GC only; oriented a (HC3 95% CI), df 16 (OSD-462 18).
+    S5 C3H: barrier 0.770 (0.260 to 1.281) informative; HS 0.408 (0.197 to 0.619) informative; 481 0.194 (0.048
+    to 0.340) informative. S7 LAR: barrier 0.424 (-0.268 to 1.117), HS 0.035 (-0.225 to 0.296), 481 -0.106
+    (-0.356 to 0.145), none informative, so every S7 headline label is NOT_EVALUABLE (no vote). S8 HS-minus-barrier
+    set: OSD-253 0.208 (-0.052 to 0.468) not informative, OSD-771 0.319 (0.041 to 0.598) informative. S1
+    (descriptive): totRNA none informative; mRNA 481 0.285 (0.062 to 0.508); UPX 481 0.099 (0.015 to 0.183).
+    Median-score gate (reported, never used): podocyte HS OSD-771 0.331 (-0.015 to 0.677) would not be
+    informative.
+  moderator_rule: >-
+    S5 (C3H) and S7 (LAR) are different estimands and are reported as moderators ("differs in C3H/LAR"), never as
+    non-robustness or replication. Because both reverse the ERCC mix while keeping the FLT+VIV vs GC grouping, a
+    GC-deviates pattern that persists there is not a mix-chemistry artefact (it could still be grouping/processing).
+  S1_osd462: "OSD-462 added (totRNA, then mRNA and UPX); not blind (barrier-gene VIV contrasts were seen); technically not evaluable, estimates only"
+  S2_drop_osd253_v3: "drop Mmus_C57-6J_KDN_VIV_75days_Rep1_V3 (35.2% ERCC)"
+  S3_qc_covariate: "add each secondary-flagged metric (OSD-253 C57: uniquely_mapped_percent) as a per-animal covariate in a cell-means-plus-covariate HC3 model; HC3-only label (no permutation leg)"
+  S4_symmetric_reference: "z reference over FLT+GC+VIV instead of FLT+GC"
+  S5_osd253_c3h: "C3H/HeJ FLT/GC/VIV in place of C57; uniquely_mapped_percent covariate as in S3 (HC3-only label); moderator"
+  S6_median_score: "median instead of mean signed z; brute-force permutation"
+  S7_osd771_lar: "OSD-771 LAR FLT/GC/VIV (32 d flight + 24 d on Earth); rin covariate (HC3-only label); LAR GC-VIV is euthanasia-date-aliased and LAR FLT-GC barrier was known (G2); moderator"
+  S8_hs_minus_barrier: "podocyte__high_specificity_disjoint_barrier_core in place of podocyte HS (RUN/disjoint_podocyte_family)"
+descriptive_context:
+  basal: >-
+    VIV-BSL and GC-BSL: OSD-771 ISS-T (cell-means, HC3); OSD-253 C57 as one contrast of all VIV (or GC) animals,
+    both durations, against the 9 BSL animals (three-cell model day25, day75, BSL; estimate = equal-weight mean of
+    the two duration cell means minus BSL, HC3, df n - 3; its Hedges g pools the arm's animals over durations);
+    OSD-462 totRNA; OSD-163 GC-BSL. BSL is younger at euthanasia than every other arm (3-11 weeks),
+    never housed in flight hardware and on its own calendar date: these are age/time contrasts, not a habitat
+    placebo. Printed beside them: OSD-253 VIV-BSL uniquely_mapped flag (g +1.49), OSD-462 VIV-BSL coverage flag,
+    OSD-163 GC-BSL coverage flag; only OSD-771 ISS-T VIV-BSL is flag-free.
+  osd253_light: >-
+    Per headline program, C57 GCrerun blue minus white (2021 batch, blocked day25/day75, cell-means HC3), printed
+    beside OSD-253 c as the within-batch size of the blue-LED component. No label.
+
+confounds_stated: >-
+  GC-VIV is the ground-control-arm versus vivarium difference. It bundles flight hardware (mesh floor, lixit
+  water, Hut vs Igloo, group geometry), the GC Transporter phase, the ISS Environment Simulator chamber
+  (ISS-matched CO2, temperature and humidity, which FLT also experiences on orbit) and, in OSD-253, the GC
+  blue-enriched LED; that light mismatch led the RR-7 investigators to declare the original GC uninterpretable
+  and rerun it, so a GC-deviates pattern in OSD-253 is expected a priori. VIV lighting is unannotated in OSD-253
+  and 12:12 in OSD-771. Diet (NuRFB) and the 12:12 cycle are shared by all arms in both decision missions. GC
+  and VIV share euthanasia dates, agent and preservation in OSD-253 C57 and OSD-771 ISS-T. The ERCC mix is
+  assigned by arm at library prep (FLT and VIV one mix, GC the other), so any processing step that tracks the GC
+  arm produces the GC-deviates pattern; OSD-771 library batches are balanced across arms; OSD-253 records no
+  library batch. FLT-VIV and FLT-GC also include on-orbit euthanasia and dissection by crew, on-orbit RNAlater /
+  MELFI or ~-95 C carcass storage, and return transport. The OSD-253 ISA lists VIV habitat as flight hardware;
+  the Study Description ('standard vivarium housing') and Igloo enrichment are taken as correct.
+  Selection: the programs and their orientation were chosen on FLT-GC in these animals, so a is winner's-curse
+  inflated; shared GC noise biases c toward GC-dependence and b toward retention by about half the inflation
+  each. m = 0.5(FLT + GC) - VIV is approximately unbiased under this selection, which is why m sets the label.
+
+power_simulated:
+  method: >-
+    Before the lock, FLT/GC data only (frozen loaders; validate() forbids VIV/BSL), seed 20260811 + 303, using the
+    run's own classify function. (i) Conditional: observed FLT and GC per-animal scores held fixed; VIV simulated
+    per block as N(GC_obs_b - s*c, sd) with sd = pooled FLT/GC within-cell SD, and again at 1.5*sd.
+    (ii) Unconditional: all three arms redrawn with arm-specific within-cell SDs (FLT and GC observed; VIV = GC SD
+    and 1.5*GC SD), true a = observed and 0.5*observed. Scenarios c in {0, -a/2, -a}. 5,000 replicates each;
+    HC3 legs only. The permutation leg is omitted (a score-level check showed it changes label probabilities
+    by <= 0.01; omission slightly overstates power). Reported: P(mission label), P(program label) and
+    P(paper_verdict) per scenario, including false-label rates P(robust family | c = -a) and
+    P(GC-dependent family | c = 0) and misclassification at rho = 0.5 (c = -a/2).
+  results:
+    source: >-
+      data/results/habitat-decomposition/prelock_20261030_69dde91/habitat_decomposition/power_*.tsv (commit
+      69dde91, --power-only; 5,000 replicates per scenario, 18 scenarios; the three headline programs drawn
+      jointly with their pooled within-cell correlation; gate fixed at the observed value in conditional runs and
+      recomputed per replicate in unconditional runs; seed streams spawned per mission then per scenario)
+    p_decisive:   # max over all 18 scenarios of P(robust family or GC-dependent family); fills the UNRESOLVED <power> slot
+      glomerular_barrier_identity_loss: 0.4452
+      podocyte__high_specificity: 0.3044
+      structural_disjoint_481: 0.3758
+      paper_verdict: 0.5426
+    summary: >-
+      Conditional, VIV SD = pooled FLT/GC SD: P(COMPARATOR_ROBUST_ONE_MISSION | c = 0) barrier 0.437, HS 0.177,
+      481 0.376; P(GC_DEPENDENT_ONE_MISSION | c = -a) 0.445, 0.182, 0.360; at 1.5 x SD 0.263 / 0.117 / 0.210 and
+      0.260 / 0.114 / 0.211. Paper verdict: P(COMPARATOR_ROBUST_ONE_MISSION | c = 0) 0.074 conditional, 0.171
+      unconditional (a observed), 0.012 (a halved); P(GC_DEPENDENT_CAVEAT | c = -a) 0.543, 0.497, 0.071.
+      False labels: P(robust family | c = -a) <= 0.004 and P(GC-dependent family | c = 0) <= 0.004 for every
+      program and the paper verdict in every scenario (0 in the conditional runs). Decisive label at rho = 0.5
+      (c = -a/2): <= 0.011 conditional, <= 0.043 in any scenario. CONFLICTING <= 0.0006. COMPARATOR_ROBUST and
+      GC_DEPENDENT program labels and the COMPARATOR_ROBUST verdict: 0 in every conditional scenario (one voting
+      mission per program). Low power for the robust labels is structural: under c = 0, m = a/2, so its t is half
+      that of a with n = 5 per cell.
+  expected_modal_label: >-
+    UNRESOLVED. Every headline program's modal label is UNRESOLVED in every conditional scenario and every
+    unconditional scenario with a observed (NOT_EVALUABLE is modal only in the unconditional a-halved runs, where
+    the simulated gate usually fails; on the real data the gate is fixed). The paper verdict is modally
+    UNRESOLVED in 17 of 18 scenarios, e.g. 0.926 under c = 0 (conditional) and 0.829 (unconditional); the
+    exception is GC_DEPENDENT_CAVEAT under c = -a, conditional, VIV SD x 1 (0.543). R1 is therefore mainly able to
+    detect GC-arm dependence of the size of a (about one chance in two), not to confirm comparator robustness.
+
+reproduction_gate:   # FLT/GC only; run before the lock commit; RUN and K0 paths below
+  RUN: data/archive/results/run_20260811_clinical_renal_axes_cross_mission
+  K0: data/results/podocyte_scaffold_specificity
+  tolerance_abs: 1.0e-9
+  barrier_scores: {file: RUN/animal_axis_scores.tsv, sha256: e4fe290c3b878898786055a7fd8b9e52bbd04a4029e0201ade59774c711164cf, column: glomerular_barrier_identity_loss}
+  barrier_g: {files: {RUN/primary_stratum_effects.tsv: a11214fb6a913cb9096cd052c68ddf490f69c96c9454b7ed6f57cf02b625a488, RUN/primary_mission_effects.tsv: 66ff8fc53f11a1d93f7120bec6e2c5965a272bb427b404f4ee584ac7cd4720b4}, columns: [estimate, variance]}
+  hs_scores: {file: K0/podocyte_scaffold_scores.tsv, sha256: de82f930d07854e30f08b0cb8f2e576d3a335aea22c8640aa3a3762a46c9d93a, column: podocyte_score}
+  hs_g: {file: RUN/compartment_context_mission_effects.tsv, sha256: 71e7baf4067d30bb64e475636514d79b0c75a1eea15f6d91a72bb578602135f2, axis: podocyte__high_specificity, columns: [estimate, variance]}
+  structural_481_scores: {file: K0/podocyte_scaffold_scores.tsv, column: structural_score}
+  structural_481_coef: {file: K0/podocyte_scaffold_mission_effects.tsv, sha256: 3319b9cf34455b47225d24595b9b44a58ad5e0e31d0ace6ad39bf59742f8e35a, model: S0_structural_unadjusted, variance_type: HC3, column: estimate, note: "equals equal-weight a in OSD-771 (balanced); OSD-253 differs by design (K0 precision weights) and is reported, not gated"}
+  gene_lists: {axes: {file: RUN/gene_coverage.tsv, sha256: 84bf8f069f4e933fd492b8aeac84d7bd376c6d839375149e51675db4527bf1c2}, sets: {file: RUN/compartment_context_gene_coverage.tsv, sha256: 0af30ba8999d5d1853443669850927490fa726cfd8147baa1bfa1f9dfe25a808}, structural_disjoint_481_n: {file: K0/podocyte_scaffold_coverage.tsv, sha256: d41e365897a912ecf8917e1bd7355bc2d2070cc0793023f43f110caed53f0019}}
+  orientation_sources: {barrier: {file: RUN/primary_meta_results.tsv, sha256: 4126e13975014a7a57c3c21afbe2dfb8166c8643c48fa2278dbefad84911d967}, hs: {file: RUN/compartment_context_meta_results.tsv, sha256: 7bb651be5b87057bf5501289fd78820ba2f30e85c8539f8670c7a9118c166ced}, structural_481: {file: K0/podocyte_scaffold_meta.tsv, sha256: aa34f1d4e3d0343b8202c5c911ba52ec245dd788695ca4416b8801251e0c9e1d}}
+  result: >-
+    PASS (commit 69dde91, --reproduction-only, FLT/GC only; outputs in
+    data/results/habitat-decomposition/prelock_20261030_69dde91/habitat_decomposition). All 16 preregistered
+    sha256 match. 59/59 referenced gene lists equal in order (31 sensitivity-cohort lists have no reference and are
+    frozen in frozen_gene_lists.tsv). Per-animal scores for barrier, tubular, fibrosis, distal (RUN), podocyte HS
+    and structural_disjoint_481 (K0), 83 animals each: max |diff| 3.2e-15. FLT-GC Hedges g by stratum and mission
+    for every v15 program with a reference: max |diff| 4.4e-16. Equal-weight 481 a vs K0 S0 in OSD-771: 1.1e-16
+    (OSD-253 differs by design, 0.0991 vs 0.0902, reported). Orientation 8/8 match. FLT-GC technical QC 20/20
+    rows within 2.4e-16 relative, flags equal. Tolerance 1e-9.
+
+reporting_language:
+  rule: "Every label sentence names the mission(s), n per arm per stratum (5; OSD-253 GC day75 4), m and c with 95% CIs, and the S1 estimate in the same sentence. Slots are generated from labels, never free text. For podocyte HS, add 'which overlaps the structural program (K0)'."
+  COMPARATOR_ROBUST: "In OSD-253 (C57BL/6J) and OSD-771 (ISS-terminal), the two missions with a usable vivarium arm, flight animals also differed from vivarium-housed animals in the v15 direction, with vivarium nearer the ground control than flight (m, CI); GC-VIV was c (CI). OSD-462, whose vivarium arm differs in euthanasia agent and preservation, gave <S1>."
+  COMPARATOR_ROBUST_ONE_MISSION: "In <mission> only, flight animals also differed from vivarium-housed animals in the v15 direction, with vivarium nearer the ground control than flight (m, CI); in <other mission> the comparison was <other label>. Single-mission result."
+  GC_DEPENDENT: "In OSD-253 and OSD-771, flight animals did not sit apart from vivarium-housed animals; the FLT-GC difference was carried by the ground-control arm differing from vivarium (c, CI). This fits a condition specific to the ground-control arm or a flight effect offsetting a shared hardware effect; the design cannot distinguish them."
+  GC_DEPENDENT_ONE_MISSION: "In <mission>, the FLT-GC difference was carried by the ground-control arm differing from vivarium (c, CI), with vivarium nearer flight than the ground control (m, CI); in <other mission> the comparison was <other label>. Single-mission result; the design cannot say whether this is a ground-control-arm condition or offsetting effects."
+  CONFLICTING: "The two missions with a usable vivarium arm disagree: <mission A label> and <mission B label>."
+  NOT_EVALUABLE: "No informative, technically evaluable decision mission voted (labels: <votes>); estimates only."
+  UNRESOLVED: "The vivarium comparison could not separate comparator robustness from ground-control-arm dependence (labels: <votes>; simulated probability of a decisive label <= <power>). This is not evidence that the FLT-GC difference is flight-specific."
+  never: ["habitat effect", "ground-habitat effect proven", "flight effect confirmed", "not explained by habitat",
+          "habitat-independent", "robust to control choice", "habitat artefact", "GC is an invalid control",
+          "spaceflight-specific", "replicated", "CO2 causes", "hypoxia", "placebo", "the shift is real", "mostly"]
+
+provenance_disclosure:
+  - "All v15 FLT-GC results (manuscript_v15, RUN, K0 outputs) were known."
+  - "OSD-462 GeneLab DESeq2 log2FC (p) displayed to review agents on 2026-10-30, all values seen (contrasts FLT-GC | FLT-VIV | FLT-BSL | GC-VIV):"
+  - "  totRNA Nid1 -0.073 (0.393) | -0.020 (0.81) | -0.054 (0.527) | +0.053 (0.527)"
+  - "  totRNA Nphs1 +0.114 (0.365) | +0.081 (0.511) | -0.110 (0.383) | -0.033 (0.789)"
+  - "  totRNA Wt1 +0.226 (0.0813) | -0.045 (0.721) | +0.041 (0.751) | -0.271 (0.0326)"
+  - "  totRNA Podxl +0.017 (0.822) | +0.016 (0.831) | -0.105 (0.17) | -0.001 (0.987)"
+  - "  totRNA Nphs2 +0.044 (0.729) | -0.319 (0.0102) | +0.298 (0.019) | -0.363 (0.00346)"
+  - "  totRNA Synpo +0.151 (0.113) | -0.158 (0.0907) | -0.093 (0.328) | -0.309 (0.000928)"
+  - "  mRNA Nid1 +0.596 (8.92e-05) | -0.215 (0.139) | +0.242 (0.111) | -0.811 (2.52e-08)"
+  - "  mRNA Nphs1 +0.239 (0.116) | +0.531 (0.000273) | +0.187 (0.218) | +0.291 (0.0459)"
+  - "  mRNA Wt1 +0.388 (0.066) | +0.213 (0.29) | +0.449 (0.0335) | -0.175 (0.388)"
+  - "  mRNA Podxl +0.332 (0.0286) | +0.002 (0.988) | +0.118 (0.435) | -0.330 (0.0231)"
+  - "  mRNA Nphs2 +0.273 (0.127) | -0.106 (0.536) | +0.698 (9.49e-05) | -0.379 (0.0268)"
+  - "  mRNA Synpo +0.224 (0.102) | -0.261 (0.0462) | +0.015 (0.911) | -0.485 (0.000216)"
+  - "  UPX Nid1 +0.454 (0.471) | +0.308 (0.609) | -0.040 (0.949) | -0.146 (0.809)"
+  - "  UPX Nphs1 +0.362 (0.58) | -0.034 (0.956) | -0.077 (0.905) | -0.396 (0.527)"
+  - "  UPX Wt1 +0.301 (0.757) | +0.907 (0.33) | +0.323 (0.74) | +0.605 (0.517)"
+  - "  UPX Podxl +0.303 (0.375) | +0.386 (0.236) | +0.269 (0.43) | +0.083 (0.8)"
+  - "  UPX Nphs2 -0.179 (0.576) | +0.505 (0.1) | +0.570 (0.0763) | +0.685 (0.026)"
+  - "  UPX Synpo +0.961 (0.242) | -0.410 (0.6) | +0.079 (0.923) | -1.372 (0.0811)"
+  - "These motivated R1 and lean toward a GC-dependent reading in OSD-462 totRNA/mRNA (not UPX). Excluding OSD-462 removes the seen mission and so favours the flight reading; see missions.design_history."
+  - "Technical QC metrics (coverage ratio, RIN, depth, uniquely mapped %, ERCC fraction, non-ERCC library size) were computed for every arm pair on 2026-10-30. No expression quantity."
+  - "Earlier VIV/BSL use on other programs: Grey60 Gate D (OSD-771 ISS-T VIV-BSL, pooled g 0.563; per-stratum score units YNG 0.178, OLD 0.484, seen 2026-10-30); Grey60 Gate B and matched null (BSL+VIV reference); Workflow A pooled controls (network edges); Stage-0B coverage gate (FLT vs pooled controls). Grey60 (48 genes) shares 7 genes with structural_disjoint_481 (F2r, Hgf, Itga8, Itga9, Kdr, Micall2, Npr1) and 2 with podocyte HS (Arvcf, Loxl2)."
+  - "FLT/GC-only quantities computed before the lock by review agents: per-mission a, within-cell SDs, informativeness t statistics and simulated label probabilities under the draft rules."
+  - "FLT/GC-only production pre-lock runs (commit 69dde91): validate, reproduction gate, informative gates (primary, median, S5/S7/S8, S1) and the power simulation, recorded above. No VIV or BSL expression quantity was computed by them (the 3-arm loader raises inside the blinded pre-lock modes)."
+  - "To the authors' knowledge, not computed before lock: any VIV or BSL score, gene-level contrast or DE result for any R1 program in OSD-253 or OSD-771. GeneLab DE tables for OSD-253/OSD-771 exist on OSDR and were not downloaded; no published RR-7/RRRM-2 kidney VIV contrast was consulted."
+  - "Beheshti et al. 2018 (Sci Rep, PMID 29520055) reported habitat-vs-vivarium transcriptome differences in rodents; R1's question is kidney- and program-specific."
+
+guard: >-
+  Refuse to run on real data unless: this file is tracked and clean; its first-add commit
+  (git log --diff-filter=A --format=%H -- <path> | tail -1) is an ancestor of HEAD; the blob at that commit
+  equals the blob at HEAD and the working file; no field still reads TO_BE_FILLED_BEFORE_LOCK; and src/clinical_axes,
+  scripts/clinical_axes/run_habitat_decomposition.py, scripts/clinical_axes/run_compartment_context.py and the
+  parent config are clean (no assume-unchanged or skip-worktree flags; working blobs equal HEAD). Only this file
+  path can unlock real data. No bypass flag exists for real data. The manifest records lock_commit, prereg sha256, gene-map and input sha256s and code-path status.
+lock_checklist:
+  - "classification.informative_missions.values, power_simulated.results, expected_modal_label and reproduction_gate.result filled from FLT/GC-only runs of the committed code"
+  - "tests/test_habitat_decomposition.py passes (projection equals v15 scores; VIV never changes gene lists; 3-arm loader FLT/GC blocks equal frozen frames; enumeration equals brute force and allocation counts; GC-VIV calibration under a large FLT shift; HC3 contrast variance and additivity; Fieller with cov; table-driven labels; guard refusals incl. edit-after-lock; pre-lock modes never read VIV/BSL columns; generic QC audit reproduces RUN/technical_qc.tsv FLT/GC rows)"

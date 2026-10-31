@@ -3,10 +3,9 @@ schema_version: 1
 id: habitat-decomposition
 title: "R1 - comparator robustness of the cross-mission kidney shift (FLT vs vivarium)"
 workflow: D
-# blocked until the preregistration is committed; the lock commit sets status: locked and
-# lock_date in the same commit.
-status: blocked
-lock_date: null
+# locked by the commit that first adds config/clinical_axes_habitat_decomposition.yaml.
+status: locked
+lock_date: 2026-10-30
 
 question: >-
   v15 compares spaceflight (FLT) only with the flight-hardware ground control (GC). In the
