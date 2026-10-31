@@ -1,0 +1,121 @@
+schema_version: 1
+
+id: habitat-decomposition
+title: "R1 - comparator robustness of the cross-mission kidney shift (FLT vs vivarium)"
+workflow: D
+# blocked until the preregistration is committed; the lock commit sets status: locked and
+# lock_date in the same commit.
+status: blocked
+lock_date: null
+
+question: >-
+  v15 compares spaceflight (FLT) only with the flight-hardware ground control (GC). In the
+  missions whose vivarium arm is usable (OSD-253 C57BL/6J, OSD-771 ISS-T), does FLT also differ
+  from standard vivarium housing (VIV) in the v15 direction (comparator robustness), or does FLT
+  sit near VIV with GC differing from both (dependence on the GC arm)? Preregistered in
+  config/clinical_axes_habitat_decomposition.yaml, which governs every choice.
+
+conclusion: null
+
+spec_config: config/clinical_renal_axes_cross_mission.yaml
+docs: []
+
+results_root: data/results/habitat-decomposition
+reference_run: data/archive/results/run_20260811_clinical_renal_axes_cross_mission
+figures_root: null
+
+requires:
+  data:
+    - data/external/osdr
+    - data/processed/resources/id_map.tsv
+    - data/processed/v13_compartment_audit/frozen_compartment_tiers.tsv
+  r: false
+
+# Pre-lock stages read FLT/GC data through the frozen loaders only (MissionData.validate
+# forbids any other arm) and are safe before the preregistration is committed. The full run
+# refuses unless the preregistration is locked (tracked, clean, unchanged since the commit that
+# first added it, no TO_BE_FILLED_BEFORE_LOCK) and the code paths are clean; it has no bypass.
+stages:
+  - id: habitat-decomposition-validate
+    title: "R1 preregistration parse and lock-guard status (reads no expression data)"
+    needs: []
+    runner: python
+    entry: scripts/clinical_axes/run_habitat_decomposition.py
+    args:
+      - "--config"
+      - "{spec_config}"
+      - "--prereg"
+      - "config/clinical_axes_habitat_decomposition.yaml"
+      - "--results"
+      - "{run_dir}/prelock_validate"
+      - "--validate-prereg-only"
+    optional: true
+    requires:
+      - config/clinical_axes_habitat_decomposition.yaml
+    outputs:
+      - prelock_validate/habitat_decomposition/validate_prereg.json
+
+  - id: habitat-decomposition-reproduction
+    title: "R1 pre-lock reproduction gate (FLT/GC frozen loaders only: hashes, gene lists, scores, FLT-GC g, orientation, informative gate)"
+    needs: []
+    runner: python
+    entry: scripts/clinical_axes/run_habitat_decomposition.py
+    args:
+      - "--config"
+      - "{spec_config}"
+      - "--prereg"
+      - "config/clinical_axes_habitat_decomposition.yaml"
+      - "--results"
+      - "{run_dir}/prelock_reproduction"
+      - "--reproduction-only"
+    optional: true
+    requires:
+      - config/clinical_axes_habitat_decomposition.yaml
+      - data/raw/metadata/s_OSD-771.txt
+      - data/archive/results/run_20260811_clinical_renal_axes_cross_mission/animal_axis_scores.tsv
+      - data/results/podocyte_scaffold_specificity/podocyte_scaffold_scores.tsv
+    outputs:
+      - prelock_reproduction/habitat_decomposition/reproduction_summary.tsv
+      - prelock_reproduction/habitat_decomposition/informative_missions.tsv
+
+  - id: habitat-decomposition-power
+    title: "R1 pre-lock power simulation of the preregistered decision rule (FLT/GC scores only)"
+    needs: []
+    runner: python
+    entry: scripts/clinical_axes/run_habitat_decomposition.py
+    args:
+      - "--config"
+      - "{spec_config}"
+      - "--prereg"
+      - "config/clinical_axes_habitat_decomposition.yaml"
+      - "--results"
+      - "{run_dir}/prelock_power"
+      - "--power-only"
+    optional: true
+    requires:
+      - config/clinical_axes_habitat_decomposition.yaml
+      - data/raw/metadata/s_OSD-771.txt
+    outputs:
+      - prelock_power/habitat_decomposition/power_summary.tsv
+
+  - id: habitat-decomposition
+    title: "R1 full run - FLT/GC/VIV cell-means HC3, exact relabeling, labels, S1-S8, basal/light context (refuses an unlocked prereg; no bypass)"
+    needs: []
+    runner: python
+    entry: scripts/clinical_axes/run_habitat_decomposition.py
+    args:
+      - "--config"
+      - "{spec_config}"
+      - "--prereg"
+      - "config/clinical_axes_habitat_decomposition.yaml"
+      - "--results"
+      - "{run_dir}"
+    optional: false
+    requires:
+      - config/clinical_axes_habitat_decomposition.yaml
+      - data/raw/metadata/s_OSD-771.txt
+    outputs:
+      - habitat_decomposition/habitat_program_labels.tsv
+      - habitat_decomposition/habitat_paper_verdict.tsv
+      - habitat_decomposition/habitat_contrasts.tsv
+      - habitat_decomposition/habitat_manifest.json
