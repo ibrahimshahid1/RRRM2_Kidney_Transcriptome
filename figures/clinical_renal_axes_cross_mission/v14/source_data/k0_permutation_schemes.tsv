@@ -1,0 +1,7 @@
+# Transcribed verbatim from docs/CLINICAL_AXES_PODOCYTE_SENSITIVITIES_AND_RECOVERY_PERSISTENCE_2026-10-06.md (commit c730ce1).
+# Source run data/results/clinical-axes/20261006T004825Z_g1g2 (lock e574feb, code f04f84d) is gitignored and not present on this machine.
+# Regenerate from that run directory when available; these values are the reported, rounded numbers.
+scheme	baseline_map	runner_up_map
+legacy independent streams	0.0605	0.0827
+joint label permutation	0.0388	0.0536
+Freedman-Lane joint (primary)	0.0415	0.0563

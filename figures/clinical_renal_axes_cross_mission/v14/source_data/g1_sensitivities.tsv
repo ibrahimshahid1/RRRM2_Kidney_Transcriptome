@@ -1,0 +1,18 @@
+# Transcribed verbatim from docs/CLINICAL_AXES_PODOCYTE_SENSITIVITIES_AND_RECOVERY_PERSISTENCE_2026-10-06.md (commit c730ce1).
+# Source run data/results/clinical-axes/20261006T004825Z_g1g2 (lock e574feb, code f04f84d) is gitignored and not present on this machine.
+# Regenerate from that run directory when available; these values are the reported, rounded numbers.
+item	variant	estimate	ci_low	ci_high	missions_positive	retention	gate
+0	reference (mean scoring, 49-set family)	0.689	0.042	1.336	4/5	1.00	reference
+1	signed-median scoring	0.631	-0.014	1.276	4/5	0.92	PASS
+2	genes eligible in all 5 missions	0.693	0.044	1.341	4/5	1.01	PASS
+3	omit OSD-102	0.846	0.035	1.657	4/4	1.23	PASS
+3	omit OSD-163	0.614	-0.184	1.412	3/4	0.89	PASS
+3	omit OSD-253	0.692	-0.232	1.616	3/4	1.00	PASS
+3	omit OSD-462	0.739	-0.189	1.668	3/4	1.07	PASS
+3	omit OSD-771	0.550	-0.292	1.392	3/4	0.80	PASS
+4	leave-one-gene (minimum of 145)	0.666	0.020	1.312	NA	0.97	PASS
+5	OSD-462 mRNA preparation	0.751	0.100	1.402	4/5	1.09	PASS
+5	OSD-462 UPX preparation	0.703	0.055	1.351	4/5	1.02	PASS
+6	OSD-253 white-light rerun control	0.802	0.095	1.509	4/5	1.16	PASS
+7	OSD-163 mapping-rate residualization	0.669	0.023	1.314	4/5	0.97	PASS
+7	OSD-163 ANCOVA (descriptive)	0.732	0.013	1.450	4/5	1.06	descriptive

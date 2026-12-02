@@ -1,0 +1,7 @@
+# Transcribed verbatim from docs/CLINICAL_AXES_PODOCYTE_SENSITIVITIES_AND_RECOVERY_PERSISTENCE_2026-10-06.md (commit c730ce1).
+# Source run data/results/clinical-axes/20261006T004825Z_g1g2 (lock e574feb, code f04f84d) is gitignored and not present on this machine.
+# Regenerate from that run directory when available; these values are the reported, rounded numbers.
+target	isst_g	isst_exact_p	lar_g	lar_exact_p	interaction	interaction_ci_low	interaction_ci_high	fl_p	margin_0p5	margin_ci90_low	margin_ci90_high	rho_hat	rho_fieller90_low	rho_fieller90_high	label
+podocyte HS	1.17	0.009	0.14	0.73	-0.281	-0.622	0.061	0.078	-0.125	-0.336	0.087	0.10	-0.66	1.08	INCONCLUSIVE
+structural disjoint	1.36	0.004	-0.43	0.30	-0.350	-0.626	-0.073	0.009	-0.213	-0.407	-0.020	-0.28	-1.24	0.42	INCONCLUSIVE (Holm)
+podocyte - structural	0.16	0.69	0.60	0.16	0.069	-0.265	0.403	0.65	NA	NA	NA	NA	NA	NA	NOT_EVALUABLE_NO_TERMINAL_EFFECT

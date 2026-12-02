@@ -1,0 +1,12 @@
+# Transcribed verbatim from docs/CLINICAL_AXES_PODOCYTE_SENSITIVITIES_AND_RECOVERY_PERSISTENCE_2026-10-06.md (commit c730ce1).
+# Source run data/results/clinical-axes/20261006T004825Z_g1g2 (lock e574feb, code f04f84d) is gitignored and not present on this machine.
+# Regenerate from that run directory when available; these values are the reported, rounded numbers.
+omitted_study	contributes_podocytes	n_hs_genes	jaccard_vs_full	estimate	ci_low	ci_high	max_t_fwer	rank	retention
+Conway20	no	151	0.93	0.718	0.068	1.368	0.012	1	1.04
+Dumas20	no	153	0.97	0.700	0.053	1.348	0.017	1	1.02
+Janosevic21	no	151	0.89	0.752	0.101	1.404	0.007	1	1.09
+Park18	no	140	0.89	0.728	0.080	1.377	0.010	1	1.06
+Hinze20	yes	155	0.79	0.669	0.026	1.313	0.025	2	0.97
+Kirita20	yes	162	0.83	0.697	0.049	1.346	0.017	1	1.01
+Miao21	yes	159	0.82	0.588	-0.052	1.229	0.077	1	0.85
+Wu19	yes	162	0.85	0.695	0.028	1.362	0.024	1	1.01
